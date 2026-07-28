@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comfy Model Manager</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ComfyUI Library</p>
+          <h1>Model Manager</h1>
+        </div>
+        <div class="path-stack" aria-label="Configured model paths">
+          <button id="settingsButton" class="settings-button" type="button" title="Model folder settings" aria-label="Model folder settings">
+            &#9881;
+          </button>
+          <span id="localPath">Local: Not configured</span>
+          <span id="libraryPath">SSD: Not configured</span>
+        </div>
+      </header>
+
+      <section class="status-grid" aria-live="polite">
+        <div class="status-tile">
+          <span>SSD</span>
+          <strong id="ssdStatus">Checking</strong>
+        </div>
+        <div class="status-tile">
+          <span>Library</span>
+          <strong id="libraryCount">0 models</strong>
+        </div>
+        <div class="status-tile">
+          <span>Checked Out</span>
+          <strong id="checkedOutCount">0 models</strong>
+        </div>
+        <div class="status-tile">
+          <span>Selected</span>
+          <strong id="selectedCount">0 actions</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Model filters">
+        <label class="field field--search">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="flux, vae, checkpoints..." />
+        </label>
+        <label class="field">
+          <span>Folder</span>
+          <select id="categoryFilter"></select>
+        </label>
+        <label class="field">
+          <span>View</span>
+          <select id="stateFilter">
+            <option value="all">All models</option>
+            <option value="library">On SSD</option>
+            <option value="checked-out">Checked out</option>
+            <option value="local-only">Local only</option>
+          </select>
+        </label>
+        <button id="refreshButton" class="icon-button" type="button" title="Refresh model lists">
+          Refresh
+        </button>
+      </section>
+
+      <section id="operationPanel" class="operation-panel" aria-live="polite" hidden>
+        <div class="operation-panel__status">
+          <span class="busy-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="operationTitle">Working</strong>
+            <p id="operationDetail">Preparing operation...</p>
+          </div>
+          <span id="operationElapsed">0s</span>
+        </div>
+        <div class="progress-track" aria-label="Operation progress">
+          <span id="operationProgressBar"></span>
+        </div>
+        <div class="operation-panel__meta">
+          <span id="operationBytes">0 B / 0 B</span>
+          <span id="operationPercent">0%</span>
+        </div>
+      </section>
+
+      <section class="panel models-panel" aria-labelledby="modelsHeading">
+        <div class="panel__header">
+          <div>
+            <h2 id="modelsHeading">Models</h2>
+            <p>Click a model to view path, size, and available actions.</p>
+          </div>
+          <div class="action-bar" aria-label="Selected model actions">
+            <button id="checkoutButton" class="primary-button" type="button" disabled>
+              Check Out
+            </button>
+            <button id="returnButton" class="danger-button" type="button" disabled>
+              Return
+            </button>
+            <button id="addButton" class="primary-button" type="button" disabled>
+              Add To SSD
+            </button>
+          </div>
+        </div>
+        <div id="modelList" class="model-list" role="list"></div>
+      </section>
+
+      <label class="check-row remove-after-add">
+        <input id="removeAfterAdd" type="checkbox" />
+        <span>Remove local copy after adding selected local-only models to SSD</span>
+      </label>
+
+      <section class="log-panel" aria-label="Activity log">
+        <div class="log-panel__header">
+          <h2>Activity</h2>
+          <button id="clearLogButton" type="button">Clear</button>
+        </div>
+        <ol id="activityLog"></ol>
+      </section>
+    </main>
+
+    <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsHeading">
+      <form id="settingsForm" method="dialog">
+        <div class="settings-dialog__header">
+          <div>
+            <h2 id="settingsHeading">Model Folders</h2>
+            <p>Choose the local ComfyUI models folder and the SSD library models folder.</p>
+          </div>
+          <button id="settingsCloseButton" class="settings-close" type="button" aria-label="Close settings">
+            &times;
+          </button>
+        </div>
+
+        <div id="settingsError" class="settings-error" hidden></div>
+
+        <label class="field">
+          <span>Local ComfyUI Models</span>
+          <div class="path-field">
+            <input id="settingsLocalPath" type="text" placeholder="/Users/you/ComfyUI/models" autocomplete="off" />
+            <button class="icon-button path-browse" type="button" data-path-target="settingsLocalPath">Browse</button>
+          </div>
+          <em id="settingsLocalStatus" class="settings-status"></em>
+        </label>
+
+        <label class="field">
+          <span>SSD Library Models</span>
+          <div class="path-field">
+            <input id="settingsLibraryPath" type="text" placeholder="/Volumes/YourSSD/AiModelLibrary/ComfyUI/models" autocomplete="off" />
+            <button class="icon-button path-browse" type="button" data-path-target="settingsLibraryPath">Browse</button>
+          </div>
+          <em id="settingsLibraryStatus" class="settings-status"></em>
+        </label>
+
+        <div class="settings-dialog__actions">
+          <button id="settingsCancelButton" class="icon-button" type="button">Cancel</button>
+          <button id="settingsSaveButton" class="primary-button" type="submit">Save Settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

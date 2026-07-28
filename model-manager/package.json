@@ -1,0 +1,62 @@
+{
+  "name": "comfy-model-manager",
+  "productName": "Comfy Model Manager",
+  "version": "0.1.0",
+  "description": "A desktop manager for checking ComfyUI model files in and out of an external SSD library.",
+  "author": "K. Proudfoot",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "app": "electron .",
+    "package": "npm run release",
+    "release": "electron-builder --mac dmg && node scripts/clean-release.mjs"
+  },
+  "build": {
+    "appId": "com.kproudfoot.comfy-model-manager",
+    "productName": "Comfy Model Manager",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "scripts/**/*",
+      "src/**/*",
+      "index.html",
+      "styles.css",
+      "server.js",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "target": [
+        "dir",
+        "dmg"
+      ]
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
